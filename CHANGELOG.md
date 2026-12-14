@@ -1,3 +1,6 @@
+Added BCrypt hash to excisting passwords and for future password creation.
+
+
 Dashboard ("Töölaud"): visible only to ADMIN and HALDUR. Shows four clickable number cards: tests assigned to me and
 not yet completed (-> "Minu testid"), tests and questions added in the last 7 days (-> tests / question bank) and AI
 questions waiting for review (-> AI questions, highlighted when > 0). GET /api/dashboard returns assignedTestCount,

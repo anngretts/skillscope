@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Integer> {
-    @Query("select u from User u where u.email = :email and u.passwordHash = :passwordHash and u.status = :status")
-    Optional<User> findUserBy(String email, String passwordHash, String status);
+    @Query("select u from User u where u.email = :email and u.status = :status")
+    Optional<User> findUserBy(String email, String status);
 
     @Query("""
             select new  ee.testiplatvorm.controller.user.dto.UserResponse (u.id, p.firstName, p.lastName, u.email, u.role.name, u.status)
