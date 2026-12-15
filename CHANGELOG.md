@@ -1,4 +1,4 @@
-Added BCrypt hash to excisting passwords and for future password creation.
+Added BCrypt hash to existing passwords and for future password creation.
 
 
 Dashboard ("Töölaud"): visible only to ADMIN and HALDUR. Shows four clickable number cards: tests assigned to me and
