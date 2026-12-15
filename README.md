@@ -101,4 +101,20 @@ My part of the project coding wise was the following:
 
 The core views and role structure are in place. Many planned functionalities are not finished yet, because the project was built in three weeks but it is in progress.
 
-Known limitations: user passwords in the sample data are stored as plain text, because password hashing (e.g. BCrypt with Spring Security) was not implemented within the project timeframe. The sample data is dummy data only. Do not use real passwords with this project.
+User passwords in the sample data are now hashed and a new user creation hashes the password. At the moment it is only a small step security wise.
+The sample data is dummy data only. Do not use real passwords with this project.
+
+To test this project on your local machine you can access the admin account with the following credentials:
+admin (only account that currently is not using an email for login due to faster login while testing)
+adminPW3223
+
+What else needs to be finished first off:
+
+User table and handling needs fixes and updates. New users should be only invited via an email link by admin and manager but at the moment they can add the user themselves in their account.
+
+Competence and Levels pages creation
+
+Assigning tests to a user
+
+A page to view your test results and score.
+
