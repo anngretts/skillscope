@@ -15,6 +15,7 @@ import ee.testiplatvorm.persistence.groupmember.GroupMemberRepository;
 import ee.testiplatvorm.persistence.user.User;
 import ee.testiplatvorm.persistence.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -83,9 +84,10 @@ public class UserService {
     }
 
     private User createUser(String email, String password, Role role, OffsetDateTime now) {
+        String passwordHash= BCrypt.hashpw(password, BCrypt.gensalt());
         User user = new User();
         user.setEmail(email);
-        user.setPasswordHash(password);
+        user.setPasswordHash(passwordHash);
         user.setRole(role);
         user.setStatus(Status.STATUS_ACTIVE.getCode());
         user.setCreatedAt(now);

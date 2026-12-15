@@ -8,6 +8,7 @@ import ee.testiplatvorm.persistence.user.User;
 import ee.testiplatvorm.persistence.user.UserMapper;
 import ee.testiplatvorm.persistence.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 
 import static ee.testiplatvorm.Error.INCORRECT_CREDENTIALS;
@@ -21,8 +22,12 @@ public class LoginService {
     private final UserMapper userMapper;
 
     public LoginResponse login(LoginRequest loginRequest) {
-        User user = userRepository.findUserBy(loginRequest.getEmail(), loginRequest.getPassword(), STATUS_ACTIVE.getCode())
+        User user = userRepository.findUserBy(loginRequest.getEmail(), STATUS_ACTIVE.getCode())
                 .orElseThrow(() -> new ForbiddenException(INCORRECT_CREDENTIALS.getMessage(), INCORRECT_CREDENTIALS.name()));
+
+        if (!BCrypt.checkpw(loginRequest.getPassword(), user.getPasswordHash())){
+            throw new ForbiddenException(INCORRECT_CREDENTIALS.getMessage(), INCORRECT_CREDENTIALS.name());
+        }
 
         return userMapper.toLoginResponse(user);
     }

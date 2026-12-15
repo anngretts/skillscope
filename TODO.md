@@ -6,11 +6,6 @@
   - Igaüks, kes teab backendi aadressi, saab suvalise kasutaja deaktiveerida — ka sisse logimata
   - Parandus: võtta kasutaja sessioonist (`currentUserService.getUserId()`) ja lubada ainult `ADMIN` rollile, muidu `ForbiddenException`
 
-- [ ] **Paroolid on andmebaasis lihttekstina** (`user.password_hash`, `UserRepository.findUserBy`)
-  - Sisselogimine võrdleb parooli otse andmebaasi väärtusega (nt `admin123`) — andmebaasi lekkimisel lekivad kõik paroolid
-  - Parandus: hoida BCrypt räsi ja kontrollida `passwordEncoder.matches()` abil
-  - Vaja muuta ka `docs/database/3_import.sql` algandmed ja laiendada `password_hash` veergu (BCrypt räsi on 60 märki)
-
 - [ ] **`POST /tests` usaldab `userId` väärtust päringu kehast** (`TestService.createTest`, `TestCreateRequestDto.userId`)
   - Tavakasutaja saab saata `"userId": 1` ja luua testi admini nimel, sest rollikontroll vaatab võltsitud kasutajat
   - Parandus: võtta `userId` sessioonist `currentUserService.getUserId()` kaudu ja eemaldada väli DTO-st (ja frontendist `TestCreateView.vue`)
@@ -28,6 +23,11 @@
 - [ ] **Rollikontroll on frontendis ainult kosmeetiline**
   - `sessionStorage` väärtusi (`userId`, `roleName`) saab brauseris muuta
   - Parandus: iga õigust nõudev tegevus peab olema kontrollitud ka backendis (vt punktid ülal)
+
+
+- [ ] **Paroolid on andmebaasis hashitud** (`user.password_hash`, `UserRepository.findUserBy`)
+  - Parandus: hoida BCrypt räsi ja kontrollida `passwordEncoder.matches()` abil
+
 
 ## AI küsimuste loomine (teadlikud kompromissid)
 
