@@ -5,7 +5,7 @@ This is my copy of a team project built with three other developers during the V
 A test platform for learners, built as a 3-week team project during a 6-week software development bootcamp (ValiIT!). 
 Admins and managers create new tests and new questions. Admins can create new levels and competences. 
 Both admin and managers can assign test to the users, and users complete the tests assigned to them. Users can see active tests assigned to them as active and done tests as completed.
-Based on that they will either be directed to start the test and afterwords can see their results.
+Based on that they will either be directed to start the test and afterwards can see their results.
 
 > **Status:** work in progress. Not all planned features are finished (see "Project status" below).
 
